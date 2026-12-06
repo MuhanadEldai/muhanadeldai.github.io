@@ -8,562 +8,163 @@
     <title>Muhanad Eldai | Android Developer</title>
 
     <meta name="description"
-          content="Personal portfolio of Muhanad Eldai, Android developer. Explore Android applications and software development projects.">
+          content="Explore Android applications developed by Muhanad Eldai.">
 
     <meta name="google-site-verification"
           content="LjDsbpYpvn_Wrlboj91Z7ce1lI05-aDx14yiyvfU4lk">
 
-    <meta name="theme-color" content="#101827">
-
-    <style>
-        :root {
-            --bg: #101827;
-            --surface: #182436;
-            --surface-light: #202f43;
-            --green: #22c55e;
-            --green-dark: #16a34a;
-            --text: #f8fafc;
-            --muted: #a3b2c5;
-            --border: rgba(255,255,255,.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            width: min(1100px, 90%);
-            margin: auto;
-        }
-
-        /* Navigation */
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 0;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-        }
-
-        .logo span {
-            color: var(--green);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--muted);
-            transition: .3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--green);
-        }
-
-        /* Hero */
-
-        .hero {
-            padding: 90px 0 110px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 50px;
-        }
-
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .hero-tag {
-            color: var(--green);
-            font-weight: bold;
-            margin-bottom: 18px;
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 6vw, 64px);
-            line-height: 1.15;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 span {
-            color: var(--green);
-        }
-
-        .hero p {
-            color: var(--muted);
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        .profile-photo {
-            width: 210px;
-            height: 210px;
-            border-radius: 50%;
-            border: 5px solid var(--green);
-            object-fit: cover;
-            box-shadow: 0 0 45px rgba(34,197,94,.15);
-            flex-shrink: 0;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            border-radius: 8px;
-            background: var(--green);
-            color: #07130b;
-            font-weight: bold;
-            transition: .3s;
-        }
-
-        .btn:hover {
-            background: var(--green-dark);
-            transform: translateY(-3px);
-        }
-
-        /* Sections */
-
-        section {
-            padding: 65px 0;
-        }
-
-        .section-heading {
-            margin-bottom: 35px;
-        }
-
-        .section-heading h2 {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-        }
-
-        /* Apps */
-
-        .app-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-        }
-
-        .app-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: .3s;
-        }
-
-        .app-card:hover {
-            transform: translateY(-7px);
-            border-color: var(--green);
-        }
-
-        .app-image {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            background: var(--surface-light);
-        }
-
-        .app-info {
-            padding: 22px;
-        }
-
-        .app-info h3 {
-            font-size: 21px;
-            margin-bottom: 8px;
-        }
-
-        .app-info p {
-            color: var(--muted);
-            font-size: 14px;
-            min-height: 48px;
-        }
-
-        .status {
-            display: inline-block;
-            color: var(--green);
-            background: rgba(34,197,94,.12);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            margin-bottom: 12px;
-        }
-
-        .status.upcoming {
-            color: #fbbf24;
-            background: rgba(251,191,36,.12);
-        }
-
-        .app-link {
-            display: inline-block;
-            margin-top: 18px;
-            color: var(--green);
-            font-weight: bold;
-        }
-
-        /* Skills */
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .skill {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 10px 18px;
-            border-radius: 8px;
-            color: var(--muted);
-            transition: .3s;
-        }
-
-        .skill:hover {
-            border-color: var(--green);
-            color: var(--green);
-        }
-
-        /* Contact */
-
-        .contact-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 35px;
-            text-align: center;
-        }
-
-        .contact-box p {
-            color: var(--muted);
-            margin: 12px 0 25px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px 15px;
-            color: var(--muted);
-            border-top: 1px solid var(--border);
-            font-size: 14px;
-        }
-
-        /* Responsive */
-
-        @media(max-width: 700px) {
-            .nav-links {
-                gap: 13px;
-                font-size: 13px;
-            }
-
-            .hero {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding: 55px 0 75px;
-            }
-
-            .profile-photo {
-                width: 150px;
-                height: 150px;
-            }
-
-            .section-heading {
-                text-align: center;
-            }
-
-            .contact-box {
-                padding: 25px 15px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/style.css">
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- Navigation -->
+    <nav>
+        <div class="logo">Muhanad<span>.</span></div>
 
-        <nav>
-            <div class="logo">Muhanad<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#apps">Applications</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#apps">Apps</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="hero" id="home">
 
-        <!-- Hero -->
+        <div class="hero-content">
+            <div class="hero-tag">ANDROID DEVELOPER</div>
 
-        <header class="hero" id="home">
+            <h1>
+                Hi, I'm Muhanad
+                <span>Eldai.</span>
+            </h1>
 
-            <div class="hero-content">
+            <p>
+                Computer Engineering graduate and Android developer
+                passionate about building useful mobile applications
+                and software solutions.
+            </p>
 
-                <div class="hero-tag">
-                    ANDROID & SOFTWARE DEVELOPER
+            <a href="#apps" class="btn">Explore Applications</a>
+        </div>
+
+        <img
+            class="profile-photo"
+            src="https://aaueng.s3.eu-north-1.amazonaws.com/hno.jpg"
+            alt="Muhanad Eldai">
+    </header>
+
+    <section id="apps">
+
+        <div class="section-heading">
+            <h2>My Applications</h2>
+            <p>Discover my Android applications and projects.</p>
+        </div>
+
+        <div class="app-grid">
+
+            <a href="isp-codes.html" class="app-card">
+                <img src="https://aaueng.s3.eu-north-1.amazonaws.com/feature.png"
+                     class="app-image" alt="ISP Codes">
+
+                <div class="app-info">
+                    <span class="status">Published</span>
+                    <h3>ISP Codes</h3>
+                    <p>MTN, Zain, and Sudani network codes in one place.</p>
                 </div>
+            </a>
 
-                <h1>
-                    Hi, I'm Muhanad
-                    <span>Eldai.</span>
-                </h1>
+            <a href="sudan-missing-cars.html" class="app-card">
+                <img src="assets/images/sudan-missing-cars.png"
+                     class="app-image" alt="Sudan Missing Cars">
 
-                <p>
-                    Computer Engineering graduate and Android developer
-                    passionate about building useful applications,
-                    backend systems, and modern software solutions.
-                </p>
+                <div class="app-info">
+                    <span class="status">Application</span>
+                    <h3>Sudan Missing Cars</h3>
+                    <p>Helping people search for and report missing cars in Sudan.</p>
+                </div>
+            </a>
 
-                <a href="#apps" class="btn">
-                    Explore My Work
-                </a>
+            <a href="fatesh-arabity.html" class="app-card">
+                <img src="assets/images/fatesh-arabity.png"
+                     class="app-image" alt="فتش لي عربيتي">
 
-            </div>
+                <div class="app-info">
+                    <span class="status">Application</span>
+                    <h3>فتش لي عربيتي</h3>
+                    <p>An application dedicated to searching for cars.</p>
+                </div>
+            </a>
 
-            <img
-                class="profile-photo"
-                src="https://aaueng.s3.eu-north-1.amazonaws.com/hno.jpg"
-                alt="Muhanad Eldai">
+            <a href="quran.html" class="app-card">
+                <img src="assets/images/quran.png"
+                     class="app-image" alt="Quran App">
 
-        </header>
+                <div class="app-info">
+                    <span class="status">Published</span>
+                    <h3>Quran App</h3>
+                    <p>Listen to Quran recitations by different reciters.</p>
+                </div>
+            </a>
 
-        <!-- Applications -->
+        </div>
+    </section>
 
-        <section id="apps">
+    <section id="skills">
 
-            <div class="section-heading">
-                <h2>My Applications</h2>
-                <p>Android applications I've developed.</p>
-            </div>
+        <div class="section-heading">
+            <h2>Technical Skills</h2>
+            <p>Technologies and tools I work with.</p>
+        </div>
 
-            <div class="app-grid">
+        <div class="skills">
+            <span class="skill">Kotlin</span>
+            <span class="skill">Jetpack Compose</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Node.js</span>
+            <span class="skill">MySQL</span>
+            <span class="skill">MariaDB</span>
+            <span class="skill">Docker</span>
+            <span class="skill">Docker Swarm</span>
+            <span class="skill">Kubernetes</span>
+            <span class="skill">Jenkins</span>
+            <span class="skill">Linux</span>
+            <span class="skill">Networking</span>
+            <span class="skill">CCNA</span>
+            <span class="skill">Git & GitHub</span>
+        </div>
 
-                <!-- ISP Codes -->
+    </section>
 
-                <article class="app-card">
+    <section id="contact">
 
-                    <img
-                        src="https://aaueng.s3.eu-north-1.amazonaws.com/feature.png"
-                        alt="ISP Codes"
-                        class="app-image">
+        <div class="contact-box">
+            <h2>Let's Connect</h2>
 
-                    <div class="app-info">
+            <p>
+                Have an idea or want to collaborate?
+                Feel free to get in touch.
+            </p>
 
-                        <span class="status">Published</span>
+            <a href="mailto:YOUR_EMAIL@example.com" class="btn">
+                Contact Me
+            </a>
+        </div>
 
-                        <h3>ISP Codes</h3>
+    </section>
 
-                        <p>
-                            All Sudanese telecom codes for
-                            MTN, Zain, and Sudani in one place.
-                        </p>
+</div>
 
-                        <a
-                            class="app-link"
-                            href="https://play.google.com/store/apps/details?id=com.muhanad.ispcodes"
-                            target="_blank"
-                            rel="noopener">
-                            Google Play →
-                        </a>
+<footer>
+    © <span id="year"></span> Muhanad Eldai. All Rights Reserved.
+</footer>
 
-                    </div>
-                </article>
-
-                <!-- SDN Spanish -->
-
-                <article class="app-card">
-
-                    <img
-                        src="https://aaueng.s3.eu-north-1.amazonaws.com/featureSDN.png"
-                        alt="SDN Spanish"
-                        class="app-image">
-
-                    <div class="app-info">
-
-                        <span class="status">Published</span>
-
-                        <h3>SDN Spanish</h3>
-
-                        <p>
-                            A simple application designed
-                            to help users learn Spanish.
-                        </p>
-
-                        <a class="app-link" href="app2.html">
-                            View Details →
-                        </a>
-
-                    </div>
-                </article>
-
-                <!-- Quran -->
-
-                <article class="app-card">
-
-                    <img
-                        src="quran-feature.png"
-                        alt="Quran App"
-                        class="app-image">
-
-                    <div class="app-info">
-
-                        <span class="status">Published</span>
-
-                        <h3>Quran App</h3>
-
-                        <p>
-                            Listen to the Holy Quran with
-                            a selection of different reciters.
-                        </p>
-
-                        <a class="app-link" href="app4.html">
-                            View Details →
-                        </a>
-
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Development Projects -->
-
-        <section id="projects">
-
-            <div class="section-heading">
-                <h2>Development Projects</h2>
-                <p>More ideas and technologies I'm working with.</p>
-            </div>
-
-            <div class="app-grid">
-
-                <article class="app-card">
-                    <img
-                        src="mithaq-feature.png"
-                        alt="Mithaq Car Marketplace"
-                        class="app-image">
-
-                    <div class="app-info">
-                        <span class="status upcoming">In Development</span>
-                        <h3>Mithaq – ميثاق</h3>
-                        <p>
-                            A modern car marketplace for
-                            Sudanese used, damaged, and new cars.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="app-card">
-                    <div class="app-info">
-                        <span class="status upcoming">Project</span>
-                        <h3>Containerized Microservices</h3>
-                        <p>
-                            Microservices architecture,
-                            Docker Swarm, Jenkins CI/CD,
-                            and monitoring tools.
-                        </p>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Skills -->
-
-        <section id="skills">
-
-            <div class="section-heading">
-                <h2>Technical Skills</h2>
-                <p>Technologies and tools I work with.</p>
-            </div>
-
-            <div class="skills">
-                <span class="skill">Kotlin</span>
-                <span class="skill">Jetpack Compose</span>
-                <span class="skill">JavaScript</span>
-                <span class="skill">Node.js</span>
-                <span class="skill">MySQL</span>
-                <span class="skill">MariaDB</span>
-                <span class="skill">Docker</span>
-                <span class="skill">Docker Swarm</span>
-                <span class="skill">Kubernetes</span>
-                <span class="skill">Jenkins</span>
-                <span class="skill">Linux</span>
-                <span class="skill">Networking</span>
-                <span class="skill">CCNA</span>
-                <span class="skill">Git & GitHub</span>
-            </div>
-
-        </section>
-
-        <!-- Contact -->
-
-        <section id="contact">
-
-            <div class="contact-box">
-
-                <h2>Let's Connect</h2>
-
-                <p>
-                    Interested in software development,
-                    collaboration, or new opportunities?
-                    Feel free to contact me.
-                </p>
-
-                <a
-                    href="mailto:YOUR_EMAIL@example.com"
-                    class="btn">
-                    Contact Me
-                </a>
-
-            </div>
-
-        </section>
-
-    </div>
-
-    <!-- Footer -->
-
-    <footer>
-        © <span id="year"></span> Muhanad Eldai.
-        All Rights Reserved.
-    </footer>
-
-    <script>
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-    </script>
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
 
 </body>
 </html>
