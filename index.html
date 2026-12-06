@@ -1,128 +1,569 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhanad Android Apps</title>
-    <meta name="google-site-verification" content="LjDsbpYpvn_Wrlboj91Z7ce1lI05-aDx14yiyvfU4lk" />
+
+    <title>Muhanad Eldai | Android Developer</title>
+
+    <meta name="description"
+          content="Personal portfolio of Muhanad Eldai, Android developer. Explore Android applications and software development projects.">
+
+    <meta name="google-site-verification"
+          content="LjDsbpYpvn_Wrlboj91Z7ce1lI05-aDx14yiyvfU4lk">
+
+    <meta name="theme-color" content="#101827">
+
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f9f9f9;
+        :root {
+            --bg: #101827;
+            --surface: #182436;
+            --surface-light: #202f43;
+            --green: #22c55e;
+            --green-dark: #16a34a;
+            --text: #f8fafc;
+            --muted: #a3b2c5;
+            --border: rgba(255,255,255,.08);
+        }
+
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
-        header {
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            padding: 40px 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            position: relative;
+
+        html {
+            scroll-behavior: smooth;
         }
-        header h1 {
-            font-size: 48px;
-            margin: 20px 0 10px;
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
         }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        /* Hero */
+
+        .hero {
+            padding: 90px 0 110px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-tag {
+            color: var(--green);
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 64px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
         .profile-photo {
-            width: 120px;
-            height: 120px;
+            width: 210px;
+            height: 210px;
             border-radius: 50%;
-            border: 4px solid #fff;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            margin: 0 auto;
-            overflow: hidden;
-            animation: float 3s ease-in-out infinite;
-        }
-        .profile-photo img {
-            width: 100%;
-            height: 100%;
+            border: 5px solid var(--green);
             object-fit: cover;
+            box-shadow: 0 0 45px rgba(34,197,94,.15);
+            flex-shrink: 0;
         }
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            background: var(--green);
+            color: #07130b;
+            font-weight: bold;
+            transition: .3s;
         }
-        main {
-            padding: 40px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
+
+        .btn:hover {
+            background: var(--green-dark);
+            transform: translateY(-3px);
         }
-        h2 {
-            text-align: center;
-            font-size: 36px;
-            color: #333;
-            margin-bottom: 40px;
+
+        /* Sections */
+
+        section {
+            padding: 65px 0;
         }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        /* Apps */
+
         .app-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
         }
+
         .app-card {
-            background: #fff;
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            overflow: hidden;
+            transition: .3s;
         }
+
         .app-card:hover {
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-            transform: translateY(-5px);
+            transform: translateY(-7px);
+            border-color: var(--green);
         }
+
         .app-image {
             width: 100%;
-            max-width: 250px;
-            height: auto;
+            height: 180px;
+            object-fit: cover;
+            background: var(--surface-light);
+        }
+
+        .app-info {
+            padding: 22px;
+        }
+
+        .app-info h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .app-info p {
+            color: var(--muted);
+            font-size: 14px;
+            min-height: 48px;
+        }
+
+        .status {
+            display: inline-block;
+            color: var(--green);
+            background: rgba(34,197,94,.12);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .status.upcoming {
+            color: #fbbf24;
+            background: rgba(251,191,36,.12);
+        }
+
+        .app-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* Skills */
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
             border-radius: 8px;
-            margin-bottom: 15px;
+            color: var(--muted);
+            transition: .3s;
         }
-        .app-card h3 {
-            font-size: 24px;
-            color: #333;
-            margin: 10px 0;
+
+        .skill:hover {
+            border-color: var(--green);
+            color: var(--green);
         }
-        .app-card p {
-            font-size: 16px;
-            color: #555;
-            margin: 0;
+
+        /* Contact */
+
+        .contact-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin: 12px 0 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 700px) {
+            .nav-links {
+                gap: 13px;
+                font-size: 13px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 55px 0 75px;
+            }
+
+            .profile-photo {
+                width: 150px;
+                height: 150px;
+            }
+
+            .section-heading {
+                text-align: center;
+            }
+
+            .contact-box {
+                padding: 25px 15px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <header>
-        <div class="profile-photo">
-            <img src="https://aaueng.s3.eu-north-1.amazonaws.com/hno.jpg" alt="Profile Photo">
-        </div>
-        <h1>Muhanad Android Apps</h1>
-    </header>
-    <main>
-        <h2>Featured Android Apps</h2>
-        <div class="app-grid">
-            <div class="app-card" onclick="location.href='app1.html'">
-                <img src="https://aaueng.s3.eu-north-1.amazonaws.com/feature.png" alt="App 1 Image" class="app-image">
-                <h3>ISP Codes</h3>
-                <p>All Sudani, Zain, MTN codes in one place.</p>
+
+    <div class="container">
+
+        <!-- Navigation -->
+
+        <nav>
+            <div class="logo">Muhanad<span>.</span></div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#apps">Apps</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero -->
+
+        <header class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    ANDROID & SOFTWARE DEVELOPER
+                </div>
+
+                <h1>
+                    Hi, I'm Muhanad
+                    <span>Eldai.</span>
+                </h1>
+
+                <p>
+                    Computer Engineering graduate and Android developer
+                    passionate about building useful applications,
+                    backend systems, and modern software solutions.
+                </p>
+
+                <a href="#apps" class="btn">
+                    Explore My Work
+                </a>
+
             </div>
-            <div class="app-card" onclick="location.href='app2.html'">
-                <img src="https://aaueng.s3.eu-north-1.amazonaws.com/featureSDN.png" alt="App 2 Image" class="app-image">
-                <h3>SDN Spanish</h3>
-                <p>Learn Spanish.</p>
+
+            <img
+                class="profile-photo"
+                src="https://aaueng.s3.eu-north-1.amazonaws.com/hno.jpg"
+                alt="Muhanad Eldai">
+
+        </header>
+
+        <!-- Applications -->
+
+        <section id="apps">
+
+            <div class="section-heading">
+                <h2>My Applications</h2>
+                <p>Android applications I've developed.</p>
             </div>
-            <div class="app-card" onclick="location.href='app3.html'">
-                <img src="https://your-bucket-name.s3.amazonaws.com/app3-featured-image.jpg" alt="App 3 Image" class="app-image">
-                <h3>Health Tracker</h3>
-                <p>Track your fitness, calories, and workouts.</p>
+
+            <div class="app-grid">
+
+                <!-- ISP Codes -->
+
+                <article class="app-card">
+
+                    <img
+                        src="https://aaueng.s3.eu-north-1.amazonaws.com/feature.png"
+                        alt="ISP Codes"
+                        class="app-image">
+
+                    <div class="app-info">
+
+                        <span class="status">Published</span>
+
+                        <h3>ISP Codes</h3>
+
+                        <p>
+                            All Sudanese telecom codes for
+                            MTN, Zain, and Sudani in one place.
+                        </p>
+
+                        <a
+                            class="app-link"
+                            href="https://play.google.com/store/apps/details?id=com.muhanad.ispcodes"
+                            target="_blank"
+                            rel="noopener">
+                            Google Play →
+                        </a>
+
+                    </div>
+                </article>
+
+                <!-- SDN Spanish -->
+
+                <article class="app-card">
+
+                    <img
+                        src="https://aaueng.s3.eu-north-1.amazonaws.com/featureSDN.png"
+                        alt="SDN Spanish"
+                        class="app-image">
+
+                    <div class="app-info">
+
+                        <span class="status">Published</span>
+
+                        <h3>SDN Spanish</h3>
+
+                        <p>
+                            A simple application designed
+                            to help users learn Spanish.
+                        </p>
+
+                        <a class="app-link" href="app2.html">
+                            View Details →
+                        </a>
+
+                    </div>
+                </article>
+
+                <!-- Quran -->
+
+                <article class="app-card">
+
+                    <img
+                        src="quran-feature.png"
+                        alt="Quran App"
+                        class="app-image">
+
+                    <div class="app-info">
+
+                        <span class="status">Published</span>
+
+                        <h3>Quran App</h3>
+
+                        <p>
+                            Listen to the Holy Quran with
+                            a selection of different reciters.
+                        </p>
+
+                        <a class="app-link" href="app4.html">
+                            View Details →
+                        </a>
+
+                    </div>
+                </article>
+
             </div>
-        </div>
-    </main>
-</body>
-</html>in>
+        </section>
+
+        <!-- Development Projects -->
+
+        <section id="projects">
+
+            <div class="section-heading">
+                <h2>Development Projects</h2>
+                <p>More ideas and technologies I'm working with.</p>
+            </div>
+
+            <div class="app-grid">
+
+                <article class="app-card">
+                    <img
+                        src="mithaq-feature.png"
+                        alt="Mithaq Car Marketplace"
+                        class="app-image">
+
+                    <div class="app-info">
+                        <span class="status upcoming">In Development</span>
+                        <h3>Mithaq – ميثاق</h3>
+                        <p>
+                            A modern car marketplace for
+                            Sudanese used, damaged, and new cars.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="app-card">
+                    <div class="app-info">
+                        <span class="status upcoming">Project</span>
+                        <h3>Containerized Microservices</h3>
+                        <p>
+                            Microservices architecture,
+                            Docker Swarm, Jenkins CI/CD,
+                            and monitoring tools.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Skills -->
+
+        <section id="skills">
+
+            <div class="section-heading">
+                <h2>Technical Skills</h2>
+                <p>Technologies and tools I work with.</p>
+            </div>
+
+            <div class="skills">
+                <span class="skill">Kotlin</span>
+                <span class="skill">Jetpack Compose</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">Node.js</span>
+                <span class="skill">MySQL</span>
+                <span class="skill">MariaDB</span>
+                <span class="skill">Docker</span>
+                <span class="skill">Docker Swarm</span>
+                <span class="skill">Kubernetes</span>
+                <span class="skill">Jenkins</span>
+                <span class="skill">Linux</span>
+                <span class="skill">Networking</span>
+                <span class="skill">CCNA</span>
+                <span class="skill">Git & GitHub</span>
+            </div>
+
+        </section>
+
+        <!-- Contact -->
+
+        <section id="contact">
+
+            <div class="contact-box">
+
+                <h2>Let's Connect</h2>
+
+                <p>
+                    Interested in software development,
+                    collaboration, or new opportunities?
+                    Feel free to contact me.
+                </p>
+
+                <a
+                    href="mailto:YOUR_EMAIL@example.com"
+                    class="btn">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+        © <span id="year"></span> Muhanad Eldai.
+        All Rights Reserved.
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
 </body>
 </html>
