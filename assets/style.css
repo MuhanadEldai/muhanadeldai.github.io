@@ -306,4 +306,27 @@ footer {
     .detail-image {
         max-height: 270px;
     }
+
+/* Certificate Details */
+
+.certificate-details {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.certificate-image {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.certificate-details .app-link {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
 }
